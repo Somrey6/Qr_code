@@ -28,10 +28,7 @@ const size = $('size');
 const posterPath = '/public/images/affiche-rose.jpg';
 
 const publicUrl =
-    location.protocol === 'https:' ||
-    location.hostname === 'localhost'
-        ? new URL('/invitation.html', location.href).href
-        : '';
+    'https://qrcode-one-rho.vercel.app/public/images/invitation.jpg';
 
 urlField.value = publicUrl;
 
