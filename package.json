@@ -1,0 +1,9 @@
+{
+    "name": "party-qr",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Affiche QR vers invitation cachée",
+    "scripts": {
+        "start": "npx serve -l 3000 ."
+    }
+}

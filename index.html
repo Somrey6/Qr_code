@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <meta
+        name="theme-color"
+        content="#13101b"
+    >
+
+    <title>Party QR | Studio</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         BARRE DE NAVIGATION
+    ========================= -->
+
+    <header class="topbar">
+
+        <a class="brand" href="/">
+            ✦ PARTY<span>QR</span>
+        </a>
+
+        <a
+            class="navlink"
+            href="/invitation.html"
+            target="_blank"
+            rel="noopener"
+        >
+            Voir l’invitation ↗
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENU PRINCIPAL
+    ========================= -->
+
+    <main class="layout">
+
+        <!-- PANNEAU DE CONFIGURATION -->
+
+        <section class="panel controls">
+
+            <div class="eyebrow">
+                STUDIO D’INVITATION
+            </div>
+
+            <h1>
+                Une affiche.<br>
+                <em>Une surprise.</em>
+            </h1>
+
+            <p class="intro">
+                Ajoute un QR code à l’affiche rose.
+                Un scan et tes invités découvrent
+                la seconde invitation.
+            </p>
+
+
+            <!-- LIEN DE L'INVITATION -->
+
+            <div class="field">
+
+                <label for="url">
+                    Lien public de l’invitation
+                </label>
+
+                <input
+                    id="url"
+                    type="url"
+                    spellcheck="false"
+                    placeholder="https://ton-site.vercel.app/invitation.html"
+                >
+
+                <small>
+                    Après le déploiement sur Vercel,
+                    ouvre ce site pour utiliser automatiquement
+                    son adresse publique.
+                </small>
+
+            </div>
+
+
+            <!-- TAILLE DU QR CODE -->
+
+            <div class="field">
+
+                <label for="size">
+                    Taille du QR code
+
+                    <output id="sizeValue">
+                        22 %
+                    </output>
+                </label>
+
+                <input
+                    id="size"
+                    type="range"
+                    min="15"
+                    max="35"
+                    value="22"
+                >
+
+            </div>
+
+
+            <!-- POSITION DU QR CODE -->
+
+            <div class="field">
+
+                <label for="position">
+                    Position sur l’affiche
+                </label>
+
+                <select id="position">
+
+                    <option value="bottom-right">
+                        En bas à droite
+                    </option>
+
+                    <option value="bottom-left" selected>
+                        En bas à gauche
+                    </option>
+
+                    <option value="top-right">
+                        En haut à droite
+                    </option>
+
+                    <option value="top-left">
+                        En haut à gauche
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- OPTION TEXTE SOUS LE QR CODE -->
+
+            <label class="checkbox">
+
+                <input
+                    id="caption"
+                    type="checkbox"
+                    checked
+                >
+
+                Afficher « SCANNE-MOI » sous le QR code
+
+            </label>
+
+
+            <!-- BOUTON DE GÉNÉRATION -->
+
+            <button
+                id="generate"
+                class="primary"
+                type="button"
+            >
+                ✦ Générer l’affiche
+            </button>
+
+
+            <!-- BOUTON DE TÉLÉCHARGEMENT -->
+
+            <button
+                id="download"
+                class="secondary"
+                type="button"
+                disabled
+            >
+                ↓ Télécharger le PNG
+            </button>
+
+
+            <!-- MESSAGE DE STATUT -->
+
+            <p
+                id="status"
+                class="status"
+                role="status"
+                aria-live="polite"
+            >
+                Prêt à créer votre affiche.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             PRÉVISUALISATION
+        ========================= -->
+
+        <section class="preview">
+
+            <div class="preview-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        APERÇU
+                    </span>
+
+                    <h2>
+                        Affiche finale
+                    </h2>
+
+                </div>
+
+                <span class="badge">
+                    PNG HD
+                </span>
+
+            </div>
+
+
+            <!-- CANVAS DE L'AFFICHE -->
+
+            <div class="canvas-wrap">
+
+                <canvas
+                    id="poster"
+                    aria-label="Aperçu de l’affiche avec QR code"
+                ></canvas>
+
+            </div>
+
+
+            <!-- CONSEIL -->
+
+            <p class="tip">
+                Conseil : teste le QR code avec un autre
+                téléphone avant d’envoyer l’affiche
+                sur WhatsApp.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         PIED DE PAGE
+    ========================= -->
+
+    <footer>
+        Fait pour la fête ✦ Aucun compte nécessaire
+    </footer>
+
+
+    <!-- =========================
+         SCRIPTS JAVASCRIPT
+    ========================= -->
+
+    <!-- Bibliothèque de génération QR Code -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+    <!-- Script principal de l'application -->
+
+    <script
+        type="module"
+        src="/js/main.js"
+    ></script>
+
+</body>
+
+</html>

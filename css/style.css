@@ -1,0 +1,407 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+
+:root {
+    color-scheme: dark;
+    --bg: #100e16;
+    --card: #1b1824;
+    --border: #37313f;
+    --text: #fff8fd;
+    --muted: #bdb3c3;
+    --pink: #ff2ba6;
+}
+
+/* =========================
+   STYLES GÉNÉRAUX
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(
+        circle at 5% 5%,
+        #352039 0,
+        transparent 32%
+    ), var(--bg);
+
+    color: var(--text);
+    font-family: 'DM Sans', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================
+   BARRE DE NAVIGATION
+========================= */
+
+.topbar {
+    max-width: 1300px;
+    margin: auto;
+    padding: 26px 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: Outfit, sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.brand span {
+    color: var(--pink);
+}
+
+.navlink {
+    font-size: 14px;
+    color: #f6c8e6;
+}
+
+/* =========================
+   STRUCTURE PRINCIPALE
+========================= */
+
+.layout {
+    max-width: 1300px;
+    margin: 25px auto 60px;
+    padding: 0 28px;
+
+    display: grid;
+    grid-template-columns: minmax(300px, 460px) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.panel,
+.preview {
+    background: rgba(27, 24, 36, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 32px;
+}
+
+/* =========================
+   TITRES ET TEXTES
+========================= */
+
+.eyebrow {
+    color: var(--pink);
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+}
+
+h1,
+h2 {
+    font-family: Outfit, sans-serif;
+}
+
+h1 {
+    font-size: clamp(36px, 4vw, 55px);
+    line-height: 1.07;
+    margin: 18px 0;
+}
+
+h1 em {
+    font-style: normal;
+    color: var(--pink);
+}
+
+.intro,
+.tip,
+.reveal p {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+/* =========================
+   FORMULAIRES
+========================= */
+
+.field {
+    margin: 23px 0;
+}
+
+.field label {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.field input[type=url],
+.field select {
+    width: 100%;
+    padding: 14px 13px;
+
+    background: #100e16;
+    color: white;
+
+    border: 1px solid #51475c;
+    border-radius: 11px;
+
+    font: inherit;
+    outline-offset: 3px;
+}
+
+.field input[type=range] {
+    width: 100%;
+    accent-color: var(--pink);
+}
+
+small {
+    display: block;
+    color: #aaa0b0;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #e6dce7;
+    font-size: 14px;
+    margin: 22px 0;
+}
+
+.checkbox input {
+    accent-color: var(--pink);
+    width: 18px;
+    height: 18px;
+}
+
+/* =========================
+   BOUTONS
+========================= */
+
+.primary,
+.secondary {
+    width: 100%;
+    border-radius: 12px;
+    padding: 15px 18px;
+
+    font: 700 15px 'DM Sans', sans-serif;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s,
+        background 0.15s;
+}
+
+.primary {
+    background: var(--pink);
+    border: 0;
+    color: #180817;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid #7c667b;
+    color: white;
+    margin-top: 11px;
+}
+
+.primary:hover,
+.secondary:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =========================
+   MESSAGES DE STATUT
+========================= */
+
+.status {
+    font-size: 13px;
+    color: #d4c8d7;
+    min-height: 20px;
+}
+
+.status.error {
+    color: #ff9caa;
+}
+
+/* =========================
+   PRÉVISUALISATION
+========================= */
+
+.preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.preview-head h2 {
+    font-size: 24px;
+    margin: 7px 0 0;
+}
+
+.badge {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #ffc4e6;
+
+    border: 1px solid #7b426a;
+    border-radius: 99px;
+
+    padding: 9px 12px;
+    white-space: nowrap;
+}
+
+/* =========================
+   CANVAS
+========================= */
+
+.canvas-wrap {
+    max-width: 590px;
+    margin: auto;
+
+    background: #09070d;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px #0007;
+}
+
+.canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.tip {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* =========================
+   PIED DE PAGE
+========================= */
+
+footer {
+    text-align: center;
+    color: #9f91a7;
+    padding: 24px;
+    font-size: 12px;
+}
+
+/* =========================
+   PAGE DE RÉVÉLATION
+========================= */
+
+.reveal {
+    max-width: 720px;
+    padding: 28px 20px 60px;
+    margin: auto;
+    text-align: center;
+}
+
+.reveal h1 {
+    font-size: clamp(40px, 7vw, 70px);
+}
+
+.reveal p {
+    margin-bottom: 30px;
+}
+
+.invitation-image {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border-radius: 16px;
+    box-shadow: 0 24px 65px #0009;
+}
+
+.link-button {
+    display: inline-block;
+    width: auto;
+    margin-top: 25px;
+}
+
+.reveal-page {
+    background: radial-gradient(
+        circle at 50% 10%,
+        #4b2040,
+        transparent 55%
+    ), #100e16;
+}
+
+/* =========================
+   RESPONSIVE : TABLETTES
+========================= */
+
+@media (max-width: 900px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .preview {
+        padding: 24px;
+    }
+
+    .preview {
+        order: 2;
+    }
+}
+
+/* =========================
+   RESPONSIVE : MOBILES
+========================= */
+
+@media (max-width: 480px) {
+
+    .topbar {
+        padding: 18px;
+    }
+
+    .layout {
+        padding: 0 14px;
+        gap: 18px;
+        margin-top: 12px;
+    }
+
+    .panel,
+    .preview {
+        padding: 20px;
+    }
+
+    .navlink {
+        font-size: 12px;
+    }
+
+    .badge {
+        font-size: 9px;
+    }
+}
