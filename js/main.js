@@ -25,10 +25,10 @@ const size = $('size');
 // CONFIGURATION
 // =========================
 
-const posterPath = '/public/images/affiche-rose.jpg';
+const posterPath = '/public/images/invitation.jpg';
 
 const publicUrl =
-    'https://qrcode-one-rho.vercel.app/public/images/invitation.jpg';
+    'https://qrcode-one-rho.vercel.app/public/images/affiche-rose.jpg';
 
 urlField.value = publicUrl;
 
